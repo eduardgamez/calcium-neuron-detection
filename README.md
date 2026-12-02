@@ -1,2 +1,2 @@
 # calcium-neuron-detection
-Detects individual neurons in two-photon calcium imaging videos and extracts each neuron's activity over time.
+Neuron detection and activity extraction from two-photon calcium imaging videos, using classical computer vision (OpenCV) and ML classifiers (SVM, Random Forest, CNN in PyTorch).
