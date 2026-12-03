@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Datos (vídeos de calcio): demasiado pesados para GitHub
+/data/*
+!/data/.gitkeep

@@ -1,0 +1,9 @@
+# Python 3.13
+numpy==2.5.5
+opencv-python==5.1.0.95
+scikit-image==0.26.0
+scikit-learn==1.9.1
+matplotlib==3.11.2
+tifffile==2026.11.26
+jupyter==1.1.1
+torch==2.15.0
