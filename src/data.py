@@ -1,0 +1,28 @@
+"""Carga de vídeos y anotaciones de Neurofinder."""
+
+import json
+from pathlib import Path
+
+import numpy as np
+import tifffile
+
+def load_video(dataset_dir):
+    """Carga todos los fotogramas TIFF de un vídeo como array (T, alto, ancho)."""
+    files = sorted(Path(dataset_dir, 'images').glob("*.tif*"))
+    if not files:
+        raise FileNotFoundError(f"No hay ficheros TIFF en {dataset_dir}/images")
+    return np.stack([tifffile.imread(f) for f in files]).astype(np.float32)
+
+def load_regions(dataset_dir):
+    """Carga las neuronas anotadas: una lista con un array por neurona de forma (n_píxeles, 2)."""
+    path = Path(dataset_dir, "regions", "regions.json")
+    with open(path) as f:
+        regions = json.load(f)
+    return [np.array(r["coordinates"]) for r in regions]
+
+def regions_to_labels(regions, shape):
+    """Imagen donde cada píxel vale 0 (fondo) o el número de la neurona a la que pertenece."""
+    labels = np.zeros(shape, dtype=np.int32)
+    for i, coords in enumerate(regions, start=1):
+        labels[coords[:, 0], coords[:, 1]] = i
+    return labels
