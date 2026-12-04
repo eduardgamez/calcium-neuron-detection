@@ -7,11 +7,14 @@ import numpy as np
 import tifffile
 
 def load_video(dataset_dir):
-    """Carga todos los fotogramas TIFF de un vídeo como array (T, alto, ancho)."""
-    files = sorted(Path(dataset_dir, 'images').glob("*.tif*"))
-    if not files:
-        raise FileNotFoundError(f"No hay ficheros TIFF en {dataset_dir}/images")
-    return np.stack([tifffile.imread(f) for f in files]).astype(np.float32)
+    """Carga el vídeo (T, alto, ancho). La primera vez lo guarda en video.npy para cargarlo rápido después."""
+    cache = Path(dataset_dir, "video.npy")
+    if cache.exists():
+        return np.load(cache)
+    files = sorted(Path(dataset_dir, "images").glob("*.tif*"))
+    video = np.stack([tifffile.imread(f) for f in files]).astype(np.float32)
+    np.save(cache, video)
+    return video
 
 def load_regions(dataset_dir):
     """Carga las neuronas anotadas: una lista con un array por neurona de forma (n_píxeles, 2)."""
