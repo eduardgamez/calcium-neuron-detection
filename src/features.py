@@ -5,11 +5,11 @@ from scipy.spatial import cKDTree
 from skimage.measure import regionprops_table
 
 
-def label_candidates(regiones, regions, d=5):
+def label_candidates(regiones, anotadas, d=5):
     """Marca como neurona cada candidata cuyo centro está a menos de d píxeles del centro de una neurona anotada."""
     props = regionprops_table(regiones, properties=["label", "centroid"])
     centros_cand = np.column_stack([props["centroid-0"], props["centroid-1"]])
-    centros_gt = np.array([r.mean(axis=0) for r in regions])
+    centros_gt = np.array([r.mean(axis=0) for r in anotadas])
     distancia, _ = cKDTree(centros_gt).query(centros_cand)
     return props["label"], distancia <= d
 

@@ -225,3 +225,6 @@ __marimo__/
 # Datos (vídeos de calcio): demasiado pesados para GitHub
 /data/*
 !/data/.gitkeep
+
+# macOS
+.DS_Store
