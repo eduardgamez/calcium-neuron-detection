@@ -1,17 +1,39 @@
-"""Etiquetas y descriptores de las regiones candidatas."""
+"""Etiquetas, descriptores y evaluación de las regiones candidatas."""
 
 import numpy as np
-from scipy.spatial import cKDTree
+from scipy.optimize import linear_sum_assignment
+from scipy.spatial.distance import cdist
 from skimage.measure import regionprops_table
 
 
-def label_candidates(regiones, anotadas, d=5):
-    """Marca como neurona cada candidata cuyo centro está a menos de d píxeles del centro de una neurona anotada."""
+def centros(regiones):
+    """Etiqueta y centro (fila, columna) de cada región."""
     props = regionprops_table(regiones, properties=["label", "centroid"])
-    centros_cand = np.column_stack([props["centroid-0"], props["centroid-1"]])
+    return props["label"], np.column_stack([props["centroid-0"], props["centroid-1"]])
+
+def emparejar(centros_a, centros_b, d=5):
+    """Empareja uno a uno los centros a menos de d píxeles: el máximo de parejas posible, con la menor distancia total."""
+    dist = cdist(centros_a, centros_b)
+    i, j = linear_sum_assignment(np.where(dist <= d, dist, 1e6))
+    ok = dist[i, j] <= d
+    return i[ok], j[ok]
+
+def label_candidates(regiones, anotadas, d=5):
+    """Marca como neurona la candidata emparejada con cada neurona anotada. Las demás cercanas son duplicados y cuentan como no neurona."""
+    ids, centros_cand = centros(regiones)
     centros_gt = np.array([r.mean(axis=0) for r in anotadas])
-    distancia, _ = cKDTree(centros_gt).query(centros_cand)
-    return props["label"], distancia <= d
+    i, _ = emparejar(centros_cand, centros_gt, d)
+    es_neurona = np.zeros(len(ids), dtype=bool)
+    es_neurona[i] = True
+    return ids, es_neurona
+
+def evaluar(regiones, anotadas, d=5):
+    """Precisión, recall y F1 de las regiones detectadas frente a las anotadas, con emparejamiento uno a uno."""
+    _, centros_pred = centros(regiones)
+    centros_gt = np.array([r.mean(axis=0) for r in anotadas])
+    aciertos = len(emparejar(centros_pred, centros_gt, d)[0])
+    precision, recall = aciertos / len(centros_pred), aciertos / len(centros_gt)
+    return precision, recall, 2 * precision * recall / (precision + recall)
 
 def describe(regiones, correlacion, media):
     """Descriptores de forma e intensidad de cada candidata, en el mismo orden que label_candidates."""
