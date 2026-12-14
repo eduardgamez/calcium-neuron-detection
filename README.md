@@ -11,7 +11,7 @@ In these videos, neurons flash when they fire. The goal is to find where each ne
 3. **Segment** it into candidate regions, one per possible neuron.
 4. **Classify** each candidate as neuron or not, based on its shape and brightness.
 
-**Status:** steps 1–3 work. On dataset 02.00 they find 475 candidates that cover 82 % of the annotated neurons. The classifiers for step 4 (SVM, Random Forest and a CNN) come next, followed by extracting each neuron's activity.
+**Status:** steps 1–3 work. On dataset 02.00 they find 575 candidates that cover 84 % of the annotated neurons. The classifiers for step 4 (SVM, Random Forest and a CNN) come next, followed by extracting each neuron's activity.
 
 ## Data
 

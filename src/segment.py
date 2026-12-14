@@ -2,6 +2,7 @@
 
 import numpy as np
 from scipy import ndimage
+from scipy.spatial import cKDTree
 
 from skimage.feature import peak_local_max
 from skimage.morphology import opening, closing, remove_small_holes, disk
@@ -23,6 +24,11 @@ def detectar(img, sigma=3, k=2):
     """Centros (fila, columna) de las manchas del tamaño de una neurona."""
     resp = -ndimage.gaussian_laplace(img, sigma)
     return peak_local_max(resp, min_distance=4, threshold_abs=umbral(resp, k), exclude_border=5)
+
+def unir_picos(picos, otros, d=4):
+    """Añade a picos los de otros que no tienen ninguno a menos de d píxeles (serían la misma neurona)."""
+    lejos = cKDTree(picos).query(otros)[0] > d
+    return np.vstack([picos, otros[lejos]])
 
 def split_candidates(img, mask, picos, radio_max=8, radio_min=3, area_min=13):
     """Divide la máscara en una región por pico con watershed. Cada pico tiene al menos un disco de radio_min y no crece más allá de radio_max."""

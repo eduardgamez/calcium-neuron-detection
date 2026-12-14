@@ -3,14 +3,16 @@
 from src.data import load_video
 from src.preprocess import top_hat
 from src.summary import mean_image, correlation_image
-from src.segment import binarize, detectar, split_candidates
+from src.segment import binarize, detectar, unir_picos, split_candidates
 
 
-def candidates(dataset_dir, k=2):
-    """Carga un vídeo y devuelve sus regiones candidatas y las imágenes resumen que usa."""
+def candidates(dataset_dir, k=2, k_media=4):
+    """Carga un vídeo y devuelve sus regiones candidatas y las imágenes resumen que usa.
+    Los picos salen de la correlación y de la media, que encuentra neuronas que apenas parpadean."""
     video = load_video(dataset_dir)
     media, correlacion = mean_image(video), correlation_image(video)
     correlacion_p = top_hat(correlacion)
-    regiones = split_candidates(correlacion_p, binarize(correlacion_p, k=k), detectar(correlacion, k=k))
+    picos = unir_picos(detectar(correlacion, k=k), detectar(top_hat(media), k=k_media))
+    regiones = split_candidates(correlacion_p, binarize(correlacion_p, k=k), picos)
     return regiones, correlacion, media
 
