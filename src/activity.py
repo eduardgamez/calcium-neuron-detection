@@ -2,6 +2,7 @@
 
 import numpy as np
 from scipy.ndimage import distance_transform_edt, gaussian_filter1d, minimum_filter1d, maximum_filter1d
+from scipy.signal import find_peaks
 
 def mean_traces(video, mascaras):
     """Brillo medio de cada máscara en cada fotograma: matriz (máscaras, fotogramas)."""
@@ -26,4 +27,12 @@ def baseline(F_corr, fs, segundos=60, sigma=10):
     suave = gaussian_filter1d(F_corr, sigma, axis=1)
     minimo = minimum_filter1d(suave, ventana, axis=1)
     return maximum_filter1d(minimo, ventana, axis=1)
+
+def detect_events(dff, k=3, sigma=2):
+    """Fotogramas en los que se activa cada neurona: picos que destacan sobre su ruido."""
+    suave = gaussian_filter1d(dff, sigma, axis=1)
+    mediana = np.median(suave, axis=1, keepdims=True)
+    mad = 1.4826 * np.median(np.abs(suave - mediana), axis=1, keepdims=True)
+    return [find_peaks(s, height=m + k * d, prominence=k * d)[0]
+            for s, m, d in zip(suave, mediana.ravel(), mad.ravel())]
 
