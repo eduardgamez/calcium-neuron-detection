@@ -10,8 +10,9 @@ In these videos, neurons flash when they fire. The goal is to find where each ne
 2. **Clean** that image by removing noise and uneven background.
 3. **Segment** it into candidate regions, one per possible neuron.
 4. **Classify** each candidate as neuron or not, based on its shape and brightness.
+5. **Extract** the activity curve (ΔF/F) of each neuron and detect when it fires.
 
-**Status:** steps 1–3 work. On dataset 02.00 they find 575 candidates that cover 84 % of the annotated neurons. The classifiers for step 4 (SVM, Random Forest and a CNN) come next, followed by extracting each neuron's activity.
+**Status:** steps 1–3 work. On dataset 02.00 they find 575 candidates, which match 87 % of the annotated neurons (one-to-one, centers less than 5 pixels apart). The classifiers for step 4 (SVM, Random Forest and a CNN) come next. Step 5 is already implemented, but its results are provisional: until step 4 is ready, it runs on all the candidates.
 
 ## Data
 
@@ -41,5 +42,6 @@ Then run the notebooks in order (they are in Spanish):
 
 - [01_exploracion](notebooks/01_exploracion.ipynb): explores the video and builds the segmentation.
 - [02_clasificacion](notebooks/02_clasificacion.ipynb): labels and describes the candidates.
+- [actividad](notebooks/actividad.ipynb): extracts the activity curves and detects activations.
 
-The reusable code is in `src/`, one module per step (`summary`, `preprocess`, `segment`, `features`). `pipeline.candidates()` runs steps 1–3 on a dataset.
+The reusable code is in `src/`, one module per step (`summary`, `preprocess`, `segment`, `features`, `activity`). `pipeline.candidates()` runs steps 1–3 on a dataset.
