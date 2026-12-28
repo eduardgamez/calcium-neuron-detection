@@ -12,16 +12,16 @@ def centros(regiones):
     return props["label"], np.column_stack([props["centroid-0"], props["centroid-1"]])
 
 def emparejar(centros_a, centros_b, d=5):
-    """Empareja uno a uno los centros a menos de d píxeles: el máximo de parejas posible, con la menor distancia total."""
+    """Empareja los centros a distancia < d, maximizando parejas y minimizando la distancia."""
     dist = cdist(centros_a, centros_b)
-    i, j = linear_sum_assignment(np.where(dist <= d, dist, 1e6))
-    ok = dist[i, j] <= d
+    i, j = linear_sum_assignment(np.where(dist < d, dist, 1e6))
+    ok = dist[i, j] < d
     return i[ok], j[ok]
 
 def label_candidates(regiones, anotadas, d=5):
     """Marca como neurona la candidata emparejada con cada neurona anotada. Las demás cercanas son duplicados y cuentan como no neurona."""
     ids, centros_cand = centros(regiones)
-    centros_gt = np.array([r.mean(axis=0) for r in anotadas])
+    centros_gt = np.array([r.mean(axis=0) for r in anotadas]).reshape(-1, 2)
     i, _ = emparejar(centros_cand, centros_gt, d)
     es_neurona = np.zeros(len(ids), dtype=bool)
     es_neurona[i] = True
@@ -30,8 +30,10 @@ def label_candidates(regiones, anotadas, d=5):
 def evaluar(regiones, anotadas, d=5):
     """Precisión, recall y F1 de las regiones detectadas frente a las anotadas, con emparejamiento uno a uno."""
     _, centros_pred = centros(regiones)
-    centros_gt = np.array([r.mean(axis=0) for r in anotadas])
+    centros_gt = np.array([r.mean(axis=0) for r in anotadas]).reshape(-1, 2)
     aciertos = len(emparejar(centros_pred, centros_gt, d)[0])
+    if not aciertos:
+        return 0., 0., 0.
     precision, recall = aciertos / len(centros_pred), aciertos / len(centros_gt)
     return precision, recall, 2 * precision * recall / (precision + recall)
 

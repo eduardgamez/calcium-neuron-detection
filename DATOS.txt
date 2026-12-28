@@ -1,0 +1,44 @@
+Detección de neuronas en vídeos de calcio
+Eduard Gámez y Javier Riscos
+
+Los cuadernos incluyen las salidas de la ejecución. La carpeta results/ contiene
+las métricas, las matrices de confusión, las decisiones sobre las candidatas y
+los picos por región. Las curvas se guardan en data/neurofinder.SERIE/curvas.npz.
+El campo dff contiene una fila por región, ids identifica cada fila, validas
+indica qué curvas superan el control de reposo y fs es la frecuencia en Hz.
+
+Datos de Neurofinder
+https://github.com/codeneuro/neurofinder
+
+Si los tres ZIP originales ya están en data/, se puede pasar directamente
+a la preparación. Si faltan, descargarlos en data/ sin descomprimirlos.
+
+02.00 — Desarrollo y validación
+https://s3.amazonaws.com/neuro.datasets/challenges/neurofinder/neurofinder.02.00.zip
+
+02.01 — Prueba en otra grabación de la misma serie
+https://s3.amazonaws.com/neuro.datasets/challenges/neurofinder/neurofinder.02.01.zip
+
+04.00 — Prueba en otra serie
+https://s3.amazonaws.com/neuro.datasets/challenges/neurofinder/neurofinder.04.00.zip
+
+Preparación en Windows con Python 3.12 desde la raíz del proyecto
+
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-py312.txt
+.\.venv\Scripts\python.exe preparar_datos.py
+
+Los ZIP ocupan 4,47 GB y los vídeos preparados otros 9,96 GB. El último
+comando también admite la ruta a otra carpeta que contenga los tres ZIP.
+Si un vídeo ya está preparado, se omite.
+
+En VS Code, seleccionar el intérprete de .venv como kernel y ejecutar
+desde la carpeta notebooks/ en este orden.
+
+1. 01_exploracion.ipynb
+2. 02_clasificacion.ipynb
+3. actividad.ipynb, una vez por cada valor de SERIE ("02.00", "02.01", "04.00").
+
+En 02.00 se obtienen 575 candidatas y la CNN conserva 180 en validación.
+En 02.01 y 04.00 conserva 138 y 184, respectivamente. En la memoria se
+detallan las condiciones de la prueba y las diferencias entre las métricas.
