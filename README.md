@@ -7,49 +7,68 @@ In these videos, neurons flash when they fire. The goal is to find where each ne
 ## How it works
 
 1. **Summarize** the video in a single image, where pixels that flash together stand out.
-2. **Clean** that image by removing noise and uneven background.
-3. **Segment** it into candidate regions, one per possible neuron.
-4. **Classify** each candidate as neuron or not, based on its shape and brightness.
-5. **Extract** the activity curve (ΔF/F) of each accepted region and find fluorescence peaks.
+2. **Rescale** that image to a common scale (1.15 pixels per micrometer), so neurons have the same size in every video.
+3. **Clean** it by removing noise and uneven background.
+4. **Segment** it into candidate regions, one per possible neuron.
+5. **Classify** each candidate as neuron or not, based on its shape and brightness.
+6. **Extract** the activity curve (ΔF/F) of each neuron and detect when it fires.
 
-We compare an SVM and a Random Forest trained on seven descriptors with a small CNN trained on 32 × 32 crops. Each detection can match one annotation whose center is strictly less than 5 pixels away. We repeat the matching after filtering the candidates.
+For step 5 we compare an SVM and a Random Forest, trained on seven descriptors, with a small CNN trained on 32 × 32 crops.
 
-| Dataset | Unfiltered F1 | SVM | Random Forest | CNN |
+## Results
+
+F1 score of the whole system. A detection is correct if its center is less than 5 pixels away from an annotated neuron, matched one-to-one.
+
+| Dataset | No classifier | SVM | Random Forest | CNN |
 |---|---:|---:|---:|---:|
-| 02.00 | 0.443 | 0.684 | 0.703 | 0.727 |
-| 02.01 | 0.328 | 0.587 | 0.611 | 0.595 |
-| 04.00 | 0.243 | 0.253 | 0.271 | 0.224 |
+| 02.00 (validation) | 0.443 | 0.697 | **0.708** | 0.703 |
+| 02.01 | 0.328 | 0.571 | **0.570** | 0.554 |
+| 04.00 | 0.230 | 0.296 | **0.289** | 0.268 |
+| 01.00 | 0.333 | 0.427 | **0.445** | 0.478 |
 
-We selected the CNN using four spatial folds on 02.00, excluding overlapping training crops. Random Forest obtained the highest F1 on both held-out videos. The CNN reduced F1 on 04.00 compared with keeping all candidates. See [Memoria_FAI.pdf](Memoria_FAI.pdf) for the analysis.
+In bold, the model we use: the Random Forest, chosen on 02.00 by cross-validation over four zones of the image. The three models are practically tied there. Filtering the candidates improves the F1 score on every video, but the system only partly generalizes: the Random Forest scores 0.570 on another recording from the same lab, and 0.445 and 0.289 on recordings from two other labs.
 
 ## Data
 
-Three annotated videos from [Neurofinder](https://github.com/codeneuro/neurofinder), each with its own job:
+Four annotated videos from [Neurofinder](https://github.com/codeneuro/neurofinder), each with its own job:
 
-| Dataset | Used for |
-|---|---|
-| 02.00 | Exploring and tuning every parameter |
-| 02.01 | Final evaluation |
-| 04.00 | Checking that it works on another lab's recordings |
+| Dataset | Lab | Used for |
+|---|---|---|
+| [02.00](https://s3.amazonaws.com/neuro.datasets/challenges/neurofinder/neurofinder.02.00.zip) | Svoboda | Exploring and tuning every parameter |
+| [02.01](https://s3.amazonaws.com/neuro.datasets/challenges/neurofinder/neurofinder.02.01.zip) | Svoboda | Final evaluation |
+| [04.00](https://s3.amazonaws.com/neuro.datasets/challenges/neurofinder/neurofinder.04.00.zip) | Harvey | First generalization test, on another lab's recording |
+| [01.00](https://s3.amazonaws.com/neuro.datasets/challenges/neurofinder/neurofinder.01.00.zip) | Häusser | Second generalization test, evaluated only once |
 
-The annotations of 02.01 and 04.00 are never used for tuning.
+Only the annotations of 02.00 are used for tuning. We added the common scale after a first test on 04.00 gave poor results, so 01.00 is the clean generalization test.
 
 ## Getting started
 
-We tested the following setup on Windows with Python 3.12.6 and CPU. The original Python 3.13 dependency list remains in `requirements.txt`.
+Requires Python 3.13.
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-py312.txt
-.\.venv\Scripts\python.exe preparar_datos.py
+macOS and Linux:
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Before the last command, place the three original ZIP files in `data/` if missing. See [DATOS.txt](DATOS.txt) for direct downloads. You can also pass the folder containing the ZIP files as an argument to `preparar_datos.py`. The script reads TIFFs directly from the archives, writes a memory-mapped video and saves the annotations and metadata for each dataset. Allow about 14.5 GB for the archives plus the prepared videos.
+Windows (PowerShell):
 
-Choose the virtual environment as the VS Code notebook kernel. Run the notebooks in order with `notebooks/` as the working directory.
+```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+Download the four datasets with the links above (5.5 GB) and unzip them into `data/`, so that you get `data/neurofinder.02.00/images/` and so on. The first time a video is loaded, it is saved as `video.npy` in its folder, so later loads are fast. Allow about 22 GB for the unzipped images and these copies.
+
+Then run the notebooks in order, with the `.venv` environment as the kernel (they are in Spanish):
 
 - [01_exploracion](notebooks/01_exploracion.ipynb): explores the video and builds the segmentation.
-- [02_clasificacion](notebooks/02_clasificacion.ipynb) trains the classifiers, evaluates all three videos and exports metrics, confusion matrices and decisions to `results/`.
-- [actividad](notebooks/actividad.ipynb) uses those decisions to compute curves and peaks. Run with `SERIE` set to each of `"02.00"`, `"02.01"` and `"04.00"` in turn. It writes one CSV per video to `results/` and a `curvas.npz` archive in each dataset folder. Peak indices are zero-based. The annotation files only provide spatial labels.
+- [02_clasificacion](notebooks/02_clasificacion.ipynb): trains and compares the classifiers, and evaluates them on the other videos.
+- [03_actividad](notebooks/03_actividad.ipynb): extracts the activity curves of all the videos and detects activations.
 
-The reusable code is in `src/`. `pipeline.candidates()` runs steps 1–3 on a dataset. The other steps use `features`, `classify` and `activity`.
+Metrics, accepted candidates and activations (as frame numbers, starting at 0) are saved in `results/`. The full curves are saved as `curvas.npz` in each dataset folder.
+
+The reusable code is in `src/`, one module per step (`summary`, `preprocess`, `segment`, `features`, `classify`, `activity`). `pipeline.candidates()` runs steps 1–4 on a dataset.

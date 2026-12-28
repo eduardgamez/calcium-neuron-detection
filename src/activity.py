@@ -3,10 +3,13 @@
 import numpy as np
 from scipy.ndimage import distance_transform_edt, gaussian_filter1d, minimum_filter1d, maximum_filter1d
 from scipy.signal import find_peaks
+from scipy.sparse import csr_matrix, vstack
 
-def mean_traces(video, mascaras):
-    """Brillo medio de cada máscara en cada fotograma: matriz (máscaras, fotogramas)."""
-    return np.stack([video[:, m].mean(axis=1) for m in mascaras])
+def mean_traces(video, mascaras, bloque=100):
+    """Brillo medio de cada máscara en cada fotograma: matriz (máscaras, fotogramas). Lee el vídeo una sola vez, por bloques."""
+    pesos = vstack([csr_matrix(m.ravel() / m.sum()) for m in mascaras]).tocsr()
+    return np.hstack([pesos @ np.asarray(video[t:t+bloque]).reshape(-1, pesos.shape[1]).T
+                      for t in range(0, len(video), bloque)])
 
 def neuropil_ring(regiones, i, hueco=2, n_pixeles=350):
     """Anillo de la neurona i: los n_pixeles de fondo más cercanos a ella, dejando un hueco."""

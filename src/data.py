@@ -25,6 +25,11 @@ def load_video(dataset_dir):
     tmp.replace(cache)
     return np.load(cache, mmap_mode="r")
 
+def load_info(dataset_dir):
+    """Datos de la grabación: fotogramas por segundo (rate-hz), píxeles por micrómetro (pixels-per-micron)..."""
+    with open(Path(dataset_dir, "info.json")) as f:
+        return json.load(f)
+
 def load_regions(dataset_dir):
     """Carga las neuronas anotadas: una lista con un array por neurona de forma (n_píxeles, 2)."""
     path = Path(dataset_dir, "regions", "regions.json")

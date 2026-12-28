@@ -5,6 +5,8 @@ from scipy.optimize import linear_sum_assignment
 from scipy.spatial.distance import cdist
 from skimage.measure import regionprops_table
 
+from src.preprocess import normalizar
+
 
 def centros(regiones):
     """Etiqueta y centro (fila, columna) de cada región."""
@@ -37,9 +39,14 @@ def evaluar(regiones, anotadas, d=5):
     precision, recall = aciertos / len(centros_pred), aciertos / len(centros_gt)
     return precision, recall, 2 * precision * recall / (precision + recall)
 
-def describe(regiones, correlacion, media):
-    """Descriptores de forma e intensidad de cada candidata, en el mismo orden que label_candidates."""
-    props = regionprops_table(regiones, intensity_image=np.dstack([correlacion, media]),
+def filtrar(regiones, ids):
+    """Mapa solo con las regiones cuyas etiquetas están en ids."""
+    return np.where(np.isin(regiones, ids), regiones, 0)
+
+def describe(regiones, correlacion, media, normaliza=normalizar):
+    """Descriptores de forma e intensidad de cada candidata, en el mismo orden que label_candidates.
+    La correlación y el brillo se miden respecto al fondo de su propio vídeo."""
+    props = regionprops_table(regiones, intensity_image=np.dstack([normaliza(correlacion), normaliza(media)]),
                               properties=["label", "area", "perimeter", "eccentricity", "solidity",
                                           "intensity_mean", "intensity_max"])
     circularidad = 4 * np.pi * props["area"] / np.maximum(props["perimeter"], 1) ** 2

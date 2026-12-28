@@ -1,634 +1,634 @@
 id,aceptada,modelo
-1,1,CNN
-2,1,CNN
-3,1,CNN
-4,1,CNN
-5,1,CNN
-6,0,CNN
-7,1,CNN
-8,1,CNN
-9,1,CNN
-10,1,CNN
-11,1,CNN
-12,1,CNN
-13,1,CNN
-14,1,CNN
-15,1,CNN
-16,1,CNN
-17,0,CNN
-18,0,CNN
-19,1,CNN
-20,1,CNN
-21,1,CNN
-22,1,CNN
-23,0,CNN
-24,1,CNN
-25,1,CNN
-26,1,CNN
-27,1,CNN
-28,1,CNN
-29,1,CNN
-30,0,CNN
-31,1,CNN
-32,1,CNN
-33,1,CNN
-34,1,CNN
-35,1,CNN
-36,1,CNN
-37,1,CNN
-38,1,CNN
-39,0,CNN
-40,1,CNN
-41,1,CNN
-42,1,CNN
-43,1,CNN
-44,1,CNN
-45,1,CNN
-46,1,CNN
-47,1,CNN
-48,1,CNN
-49,0,CNN
-50,1,CNN
-51,1,CNN
-52,1,CNN
-53,1,CNN
-54,1,CNN
-55,1,CNN
-56,1,CNN
-57,1,CNN
-58,1,CNN
-59,1,CNN
-60,1,CNN
-61,1,CNN
-62,0,CNN
-63,1,CNN
-64,1,CNN
-65,1,CNN
-66,0,CNN
-67,1,CNN
-68,1,CNN
-69,1,CNN
-70,1,CNN
-71,0,CNN
-72,0,CNN
-73,1,CNN
-74,1,CNN
-75,0,CNN
-76,0,CNN
-77,0,CNN
-78,0,CNN
-79,1,CNN
-80,1,CNN
-81,1,CNN
-82,1,CNN
-83,1,CNN
-84,1,CNN
-85,1,CNN
-86,0,CNN
-87,1,CNN
-88,0,CNN
-89,0,CNN
-90,0,CNN
-91,0,CNN
-92,1,CNN
-93,1,CNN
-94,1,CNN
-95,1,CNN
-96,1,CNN
-97,0,CNN
-98,1,CNN
-99,0,CNN
-100,0,CNN
-101,1,CNN
-102,1,CNN
-103,0,CNN
-104,1,CNN
-105,0,CNN
-106,1,CNN
-107,1,CNN
-108,0,CNN
-109,0,CNN
-110,0,CNN
-111,0,CNN
-112,1,CNN
-113,0,CNN
-114,0,CNN
-115,0,CNN
-116,1,CNN
-117,1,CNN
-118,1,CNN
-119,1,CNN
-120,1,CNN
-121,1,CNN
-122,0,CNN
-123,0,CNN
-124,1,CNN
-125,0,CNN
-126,1,CNN
-127,1,CNN
-128,1,CNN
-129,0,CNN
-130,1,CNN
-131,0,CNN
-132,0,CNN
-133,0,CNN
-134,1,CNN
-135,0,CNN
-136,1,CNN
-137,1,CNN
-138,0,CNN
-139,1,CNN
-140,0,CNN
-141,1,CNN
-142,1,CNN
-143,1,CNN
-144,1,CNN
-145,0,CNN
-146,1,CNN
-147,0,CNN
-148,1,CNN
-149,0,CNN
-150,0,CNN
-151,1,CNN
-152,0,CNN
-153,0,CNN
-154,0,CNN
-155,0,CNN
-156,0,CNN
-157,0,CNN
-158,0,CNN
-159,0,CNN
-160,0,CNN
-161,0,CNN
-162,0,CNN
-163,0,CNN
-164,0,CNN
-165,1,CNN
-166,0,CNN
-167,0,CNN
-168,1,CNN
-169,0,CNN
-170,0,CNN
-171,0,CNN
-172,1,CNN
-173,1,CNN
-174,0,CNN
-175,0,CNN
-176,0,CNN
-177,0,CNN
-178,0,CNN
-179,0,CNN
-180,0,CNN
-181,0,CNN
-182,0,CNN
-183,0,CNN
-184,0,CNN
-185,1,CNN
-186,0,CNN
-187,1,CNN
-188,0,CNN
-189,0,CNN
-190,0,CNN
-191,0,CNN
-192,1,CNN
-193,0,CNN
-195,0,CNN
-196,1,CNN
-197,0,CNN
-198,0,CNN
-199,0,CNN
-200,0,CNN
-201,0,CNN
-202,0,CNN
-203,0,CNN
-204,0,CNN
-205,0,CNN
-206,0,CNN
-207,0,CNN
-208,0,CNN
-209,0,CNN
-210,0,CNN
-211,0,CNN
-212,0,CNN
-213,0,CNN
-214,1,CNN
-215,0,CNN
-216,0,CNN
-217,0,CNN
-218,1,CNN
-219,0,CNN
-220,0,CNN
-221,1,CNN
-222,1,CNN
-223,0,CNN
-224,0,CNN
-225,0,CNN
-226,0,CNN
-227,0,CNN
-228,0,CNN
-229,1,CNN
-230,0,CNN
-231,0,CNN
-232,0,CNN
-233,1,CNN
-234,0,CNN
-235,0,CNN
-236,0,CNN
-237,0,CNN
-238,0,CNN
-239,1,CNN
-240,0,CNN
-241,0,CNN
-242,0,CNN
-243,0,CNN
-244,0,CNN
-245,0,CNN
-246,0,CNN
-247,1,CNN
-248,0,CNN
-249,0,CNN
-250,0,CNN
-251,0,CNN
-252,0,CNN
-253,0,CNN
-254,0,CNN
-255,0,CNN
-256,0,CNN
-257,0,CNN
-258,0,CNN
-259,0,CNN
-260,0,CNN
-261,0,CNN
-262,0,CNN
-263,0,CNN
-264,1,CNN
-265,1,CNN
-266,0,CNN
-267,0,CNN
-268,0,CNN
-269,0,CNN
-270,0,CNN
-271,0,CNN
-272,0,CNN
-273,0,CNN
-274,0,CNN
-275,0,CNN
-276,0,CNN
-277,0,CNN
-278,1,CNN
-279,0,CNN
-280,0,CNN
-281,0,CNN
-282,0,CNN
-283,1,CNN
-284,0,CNN
-285,0,CNN
-286,0,CNN
-287,1,CNN
-288,0,CNN
-289,0,CNN
-290,0,CNN
-291,1,CNN
-292,0,CNN
-293,0,CNN
-294,0,CNN
-295,0,CNN
-296,0,CNN
-297,0,CNN
-298,0,CNN
-299,0,CNN
-300,0,CNN
-301,0,CNN
-302,0,CNN
-303,1,CNN
-304,1,CNN
-305,1,CNN
-306,0,CNN
-307,0,CNN
-308,0,CNN
-309,0,CNN
-310,0,CNN
-311,0,CNN
-312,0,CNN
-313,0,CNN
-314,0,CNN
-315,0,CNN
-316,0,CNN
-317,0,CNN
-318,0,CNN
-319,0,CNN
-320,0,CNN
-321,1,CNN
-322,0,CNN
-323,0,CNN
-324,0,CNN
-325,0,CNN
-326,0,CNN
-327,0,CNN
-328,0,CNN
-329,0,CNN
-330,0,CNN
-331,0,CNN
-332,0,CNN
-333,0,CNN
-334,0,CNN
-335,0,CNN
-336,0,CNN
-337,0,CNN
-338,0,CNN
-339,0,CNN
-340,0,CNN
-341,1,CNN
-342,0,CNN
-343,0,CNN
-344,0,CNN
-345,0,CNN
-346,0,CNN
-347,0,CNN
-348,1,CNN
-349,0,CNN
-350,1,CNN
-351,1,CNN
-352,0,CNN
-353,0,CNN
-354,0,CNN
-355,0,CNN
-356,0,CNN
-357,0,CNN
-358,0,CNN
-359,0,CNN
-360,0,CNN
-361,0,CNN
-362,0,CNN
-364,0,CNN
-365,0,CNN
-366,0,CNN
-367,0,CNN
-368,0,CNN
-369,0,CNN
-370,0,CNN
-371,0,CNN
-372,0,CNN
-373,0,CNN
-374,0,CNN
-375,0,CNN
-376,0,CNN
-377,0,CNN
-378,1,CNN
-379,0,CNN
-380,0,CNN
-381,0,CNN
-382,0,CNN
-383,0,CNN
-384,0,CNN
-385,0,CNN
-386,0,CNN
-387,0,CNN
-388,0,CNN
-389,0,CNN
-390,0,CNN
-391,0,CNN
-392,0,CNN
-393,0,CNN
-394,0,CNN
-395,0,CNN
-396,0,CNN
-397,0,CNN
-398,0,CNN
-399,0,CNN
-400,0,CNN
-401,0,CNN
-402,0,CNN
-403,0,CNN
-404,0,CNN
-405,0,CNN
-406,0,CNN
-407,0,CNN
-408,0,CNN
-409,0,CNN
-410,0,CNN
-411,0,CNN
-412,0,CNN
-413,0,CNN
-414,0,CNN
-415,0,CNN
-416,0,CNN
-417,0,CNN
-418,0,CNN
-420,0,CNN
-421,0,CNN
-422,0,CNN
-423,0,CNN
-424,0,CNN
-425,0,CNN
-426,0,CNN
-427,0,CNN
-428,0,CNN
-429,0,CNN
-430,0,CNN
-431,0,CNN
-432,0,CNN
-433,0,CNN
-434,0,CNN
-435,0,CNN
-436,0,CNN
-437,0,CNN
-438,0,CNN
-439,0,CNN
-440,0,CNN
-441,0,CNN
-442,0,CNN
-443,0,CNN
-444,0,CNN
-445,0,CNN
-446,0,CNN
-447,0,CNN
-448,0,CNN
-450,0,CNN
-451,0,CNN
-452,0,CNN
-453,0,CNN
-454,0,CNN
-455,0,CNN
-456,0,CNN
-457,0,CNN
-458,0,CNN
-459,0,CNN
-460,0,CNN
-461,0,CNN
-462,0,CNN
-463,0,CNN
-464,0,CNN
-465,0,CNN
-466,0,CNN
-467,0,CNN
-468,0,CNN
-469,0,CNN
-470,0,CNN
-471,0,CNN
-472,0,CNN
-473,0,CNN
-474,0,CNN
-475,0,CNN
-476,0,CNN
-477,0,CNN
-478,0,CNN
-479,0,CNN
-480,0,CNN
-481,0,CNN
-482,0,CNN
-483,0,CNN
-484,0,CNN
-485,0,CNN
-486,0,CNN
-487,0,CNN
-488,0,CNN
-489,0,CNN
-490,0,CNN
-491,0,CNN
-492,0,CNN
-493,0,CNN
-494,0,CNN
-495,0,CNN
-496,0,CNN
-497,0,CNN
-498,0,CNN
-499,0,CNN
-500,0,CNN
-502,0,CNN
-503,0,CNN
-504,0,CNN
-505,0,CNN
-506,0,CNN
-507,0,CNN
-508,0,CNN
-509,0,CNN
-510,0,CNN
-511,0,CNN
-512,0,CNN
-513,0,CNN
-514,0,CNN
-515,0,CNN
-516,0,CNN
-517,0,CNN
-518,0,CNN
-519,0,CNN
-520,0,CNN
-521,0,CNN
-522,0,CNN
-523,0,CNN
-524,1,CNN
-525,0,CNN
-526,0,CNN
-527,0,CNN
-528,0,CNN
-529,0,CNN
-530,0,CNN
-531,0,CNN
-532,0,CNN
-533,0,CNN
-534,0,CNN
-535,0,CNN
-536,0,CNN
-537,0,CNN
-538,0,CNN
-539,0,CNN
-540,0,CNN
-541,0,CNN
-542,0,CNN
-543,0,CNN
-544,0,CNN
-545,1,CNN
-546,0,CNN
-547,0,CNN
-548,0,CNN
-549,0,CNN
-550,0,CNN
-551,0,CNN
-556,0,CNN
-558,0,CNN
-559,0,CNN
-560,0,CNN
-561,0,CNN
-562,0,CNN
-563,0,CNN
-564,0,CNN
-566,0,CNN
-568,0,CNN
-569,0,CNN
-570,0,CNN
-571,0,CNN
-573,0,CNN
-576,0,CNN
-577,0,CNN
-578,0,CNN
-579,0,CNN
-580,0,CNN
-581,0,CNN
-582,0,CNN
-583,0,CNN
-584,0,CNN
-585,0,CNN
-586,0,CNN
-587,0,CNN
-588,0,CNN
-589,0,CNN
-590,0,CNN
-593,0,CNN
-594,0,CNN
-595,0,CNN
-596,0,CNN
-597,0,CNN
-599,0,CNN
-600,0,CNN
-601,0,CNN
-602,0,CNN
-603,0,CNN
-605,0,CNN
-607,0,CNN
-608,0,CNN
-609,0,CNN
-611,0,CNN
-612,0,CNN
-614,0,CNN
-615,0,CNN
-616,0,CNN
-618,0,CNN
-620,0,CNN
-622,0,CNN
-624,0,CNN
-626,0,CNN
-628,0,CNN
-630,0,CNN
-632,0,CNN
-633,0,CNN
-634,0,CNN
-635,0,CNN
-636,0,CNN
-637,0,CNN
-639,0,CNN
-640,0,CNN
-641,0,CNN
-642,0,CNN
-643,0,CNN
-645,0,CNN
-646,0,CNN
-648,0,CNN
-651,0,CNN
-652,0,CNN
-653,0,CNN
-655,0,CNN
-656,0,CNN
-657,0,CNN
-659,0,CNN
-660,0,CNN
-662,0,CNN
-663,0,CNN
-664,0,CNN
-665,0,CNN
-666,0,CNN
-667,0,CNN
-669,0,CNN
-670,0,CNN
-671,0,CNN
-672,0,CNN
+1,1,Random Forest
+2,1,Random Forest
+3,1,Random Forest
+4,1,Random Forest
+5,1,Random Forest
+6,0,Random Forest
+7,1,Random Forest
+8,1,Random Forest
+9,1,Random Forest
+10,1,Random Forest
+11,1,Random Forest
+12,1,Random Forest
+13,1,Random Forest
+14,1,Random Forest
+15,1,Random Forest
+16,1,Random Forest
+17,1,Random Forest
+18,1,Random Forest
+19,1,Random Forest
+20,1,Random Forest
+21,1,Random Forest
+22,1,Random Forest
+23,0,Random Forest
+24,1,Random Forest
+25,1,Random Forest
+26,1,Random Forest
+27,1,Random Forest
+28,1,Random Forest
+29,1,Random Forest
+30,1,Random Forest
+31,1,Random Forest
+32,1,Random Forest
+33,1,Random Forest
+34,1,Random Forest
+35,1,Random Forest
+36,1,Random Forest
+37,1,Random Forest
+38,1,Random Forest
+39,1,Random Forest
+40,1,Random Forest
+41,1,Random Forest
+42,1,Random Forest
+43,1,Random Forest
+44,1,Random Forest
+45,1,Random Forest
+46,1,Random Forest
+47,1,Random Forest
+48,1,Random Forest
+49,1,Random Forest
+50,1,Random Forest
+51,1,Random Forest
+52,1,Random Forest
+53,1,Random Forest
+54,1,Random Forest
+55,1,Random Forest
+56,1,Random Forest
+57,1,Random Forest
+58,1,Random Forest
+59,1,Random Forest
+60,1,Random Forest
+61,1,Random Forest
+62,1,Random Forest
+63,1,Random Forest
+64,1,Random Forest
+65,1,Random Forest
+66,1,Random Forest
+67,1,Random Forest
+68,1,Random Forest
+69,1,Random Forest
+70,1,Random Forest
+71,1,Random Forest
+72,0,Random Forest
+73,1,Random Forest
+74,0,Random Forest
+75,1,Random Forest
+76,1,Random Forest
+77,1,Random Forest
+78,0,Random Forest
+79,1,Random Forest
+80,1,Random Forest
+81,1,Random Forest
+82,0,Random Forest
+83,1,Random Forest
+84,1,Random Forest
+85,1,Random Forest
+86,0,Random Forest
+87,1,Random Forest
+88,1,Random Forest
+89,0,Random Forest
+90,0,Random Forest
+91,0,Random Forest
+92,0,Random Forest
+93,1,Random Forest
+94,1,Random Forest
+95,1,Random Forest
+96,1,Random Forest
+97,0,Random Forest
+98,1,Random Forest
+99,1,Random Forest
+100,0,Random Forest
+101,1,Random Forest
+102,0,Random Forest
+103,0,Random Forest
+104,1,Random Forest
+105,1,Random Forest
+106,0,Random Forest
+107,1,Random Forest
+108,0,Random Forest
+109,1,Random Forest
+110,0,Random Forest
+111,1,Random Forest
+112,1,Random Forest
+113,0,Random Forest
+114,0,Random Forest
+115,1,Random Forest
+116,1,Random Forest
+117,1,Random Forest
+118,1,Random Forest
+119,1,Random Forest
+120,1,Random Forest
+121,1,Random Forest
+122,0,Random Forest
+123,0,Random Forest
+124,1,Random Forest
+125,0,Random Forest
+126,0,Random Forest
+127,1,Random Forest
+128,0,Random Forest
+129,0,Random Forest
+130,1,Random Forest
+131,1,Random Forest
+132,0,Random Forest
+133,1,Random Forest
+134,1,Random Forest
+135,0,Random Forest
+136,1,Random Forest
+137,1,Random Forest
+138,0,Random Forest
+139,1,Random Forest
+140,0,Random Forest
+141,1,Random Forest
+142,1,Random Forest
+143,1,Random Forest
+144,1,Random Forest
+145,0,Random Forest
+146,1,Random Forest
+147,0,Random Forest
+148,1,Random Forest
+149,0,Random Forest
+150,0,Random Forest
+151,1,Random Forest
+152,0,Random Forest
+153,0,Random Forest
+154,0,Random Forest
+155,0,Random Forest
+156,0,Random Forest
+157,0,Random Forest
+158,0,Random Forest
+159,0,Random Forest
+160,0,Random Forest
+161,0,Random Forest
+162,0,Random Forest
+163,1,Random Forest
+164,0,Random Forest
+165,1,Random Forest
+166,0,Random Forest
+167,0,Random Forest
+168,1,Random Forest
+169,0,Random Forest
+170,0,Random Forest
+171,0,Random Forest
+172,1,Random Forest
+173,0,Random Forest
+174,0,Random Forest
+175,0,Random Forest
+176,1,Random Forest
+177,0,Random Forest
+178,1,Random Forest
+179,0,Random Forest
+180,0,Random Forest
+181,0,Random Forest
+182,0,Random Forest
+183,0,Random Forest
+184,0,Random Forest
+185,1,Random Forest
+186,0,Random Forest
+187,1,Random Forest
+188,1,Random Forest
+189,0,Random Forest
+190,0,Random Forest
+191,0,Random Forest
+192,1,Random Forest
+193,0,Random Forest
+195,0,Random Forest
+196,1,Random Forest
+197,0,Random Forest
+198,1,Random Forest
+199,0,Random Forest
+200,0,Random Forest
+201,1,Random Forest
+202,1,Random Forest
+203,0,Random Forest
+204,1,Random Forest
+205,1,Random Forest
+206,0,Random Forest
+207,0,Random Forest
+208,0,Random Forest
+209,0,Random Forest
+210,0,Random Forest
+211,0,Random Forest
+212,1,Random Forest
+213,0,Random Forest
+214,1,Random Forest
+215,0,Random Forest
+216,0,Random Forest
+217,0,Random Forest
+218,1,Random Forest
+219,0,Random Forest
+220,1,Random Forest
+221,1,Random Forest
+222,1,Random Forest
+223,0,Random Forest
+224,0,Random Forest
+225,1,Random Forest
+226,1,Random Forest
+227,1,Random Forest
+228,1,Random Forest
+229,1,Random Forest
+230,0,Random Forest
+231,0,Random Forest
+232,0,Random Forest
+233,1,Random Forest
+234,0,Random Forest
+235,0,Random Forest
+236,0,Random Forest
+237,0,Random Forest
+238,1,Random Forest
+239,1,Random Forest
+240,0,Random Forest
+241,0,Random Forest
+242,0,Random Forest
+243,0,Random Forest
+244,0,Random Forest
+245,0,Random Forest
+246,0,Random Forest
+247,0,Random Forest
+248,0,Random Forest
+249,0,Random Forest
+250,0,Random Forest
+251,0,Random Forest
+252,0,Random Forest
+253,0,Random Forest
+254,0,Random Forest
+255,0,Random Forest
+256,0,Random Forest
+257,0,Random Forest
+258,0,Random Forest
+259,0,Random Forest
+260,0,Random Forest
+261,0,Random Forest
+262,0,Random Forest
+263,0,Random Forest
+264,1,Random Forest
+265,1,Random Forest
+266,0,Random Forest
+267,0,Random Forest
+268,1,Random Forest
+269,0,Random Forest
+270,0,Random Forest
+271,0,Random Forest
+272,0,Random Forest
+273,1,Random Forest
+274,0,Random Forest
+275,0,Random Forest
+276,1,Random Forest
+277,0,Random Forest
+278,1,Random Forest
+279,0,Random Forest
+280,1,Random Forest
+281,1,Random Forest
+282,0,Random Forest
+283,1,Random Forest
+284,0,Random Forest
+285,1,Random Forest
+286,1,Random Forest
+287,1,Random Forest
+288,0,Random Forest
+289,0,Random Forest
+290,0,Random Forest
+291,0,Random Forest
+292,0,Random Forest
+293,0,Random Forest
+294,0,Random Forest
+295,0,Random Forest
+296,0,Random Forest
+297,0,Random Forest
+298,0,Random Forest
+299,0,Random Forest
+300,0,Random Forest
+301,0,Random Forest
+302,0,Random Forest
+303,0,Random Forest
+304,1,Random Forest
+305,0,Random Forest
+306,0,Random Forest
+307,0,Random Forest
+308,1,Random Forest
+309,0,Random Forest
+310,0,Random Forest
+311,0,Random Forest
+312,0,Random Forest
+313,1,Random Forest
+314,0,Random Forest
+315,0,Random Forest
+316,0,Random Forest
+317,0,Random Forest
+318,0,Random Forest
+319,1,Random Forest
+320,1,Random Forest
+321,0,Random Forest
+322,0,Random Forest
+323,0,Random Forest
+324,0,Random Forest
+325,0,Random Forest
+326,0,Random Forest
+327,0,Random Forest
+328,0,Random Forest
+329,1,Random Forest
+330,0,Random Forest
+331,0,Random Forest
+332,0,Random Forest
+333,0,Random Forest
+334,0,Random Forest
+335,1,Random Forest
+336,0,Random Forest
+337,0,Random Forest
+338,0,Random Forest
+339,0,Random Forest
+340,0,Random Forest
+341,1,Random Forest
+342,0,Random Forest
+343,0,Random Forest
+344,0,Random Forest
+345,0,Random Forest
+346,0,Random Forest
+347,0,Random Forest
+348,1,Random Forest
+349,0,Random Forest
+350,1,Random Forest
+351,1,Random Forest
+352,0,Random Forest
+353,0,Random Forest
+354,0,Random Forest
+355,0,Random Forest
+356,0,Random Forest
+357,0,Random Forest
+358,0,Random Forest
+359,1,Random Forest
+360,0,Random Forest
+361,0,Random Forest
+362,1,Random Forest
+364,0,Random Forest
+365,1,Random Forest
+366,0,Random Forest
+367,0,Random Forest
+368,0,Random Forest
+369,1,Random Forest
+370,0,Random Forest
+371,0,Random Forest
+372,0,Random Forest
+373,0,Random Forest
+374,0,Random Forest
+375,0,Random Forest
+376,0,Random Forest
+377,0,Random Forest
+378,1,Random Forest
+379,0,Random Forest
+380,0,Random Forest
+381,0,Random Forest
+382,0,Random Forest
+383,0,Random Forest
+384,0,Random Forest
+385,0,Random Forest
+386,0,Random Forest
+387,0,Random Forest
+388,0,Random Forest
+389,1,Random Forest
+390,0,Random Forest
+391,1,Random Forest
+392,0,Random Forest
+393,0,Random Forest
+394,1,Random Forest
+395,0,Random Forest
+396,0,Random Forest
+397,0,Random Forest
+398,0,Random Forest
+399,1,Random Forest
+400,0,Random Forest
+401,0,Random Forest
+402,0,Random Forest
+403,0,Random Forest
+404,0,Random Forest
+405,0,Random Forest
+406,0,Random Forest
+407,0,Random Forest
+408,0,Random Forest
+409,0,Random Forest
+410,1,Random Forest
+411,1,Random Forest
+412,0,Random Forest
+413,1,Random Forest
+414,0,Random Forest
+415,0,Random Forest
+416,0,Random Forest
+417,0,Random Forest
+418,0,Random Forest
+420,0,Random Forest
+421,0,Random Forest
+422,0,Random Forest
+423,0,Random Forest
+424,0,Random Forest
+425,0,Random Forest
+426,1,Random Forest
+427,0,Random Forest
+428,0,Random Forest
+429,0,Random Forest
+430,0,Random Forest
+431,0,Random Forest
+432,0,Random Forest
+433,0,Random Forest
+434,0,Random Forest
+435,0,Random Forest
+436,0,Random Forest
+437,0,Random Forest
+438,0,Random Forest
+439,0,Random Forest
+440,0,Random Forest
+441,0,Random Forest
+442,0,Random Forest
+443,0,Random Forest
+444,0,Random Forest
+445,0,Random Forest
+446,0,Random Forest
+447,0,Random Forest
+448,0,Random Forest
+450,0,Random Forest
+451,0,Random Forest
+452,0,Random Forest
+453,0,Random Forest
+454,0,Random Forest
+455,0,Random Forest
+456,0,Random Forest
+457,0,Random Forest
+458,0,Random Forest
+459,0,Random Forest
+460,0,Random Forest
+461,0,Random Forest
+462,0,Random Forest
+463,0,Random Forest
+464,0,Random Forest
+465,0,Random Forest
+466,0,Random Forest
+467,0,Random Forest
+468,0,Random Forest
+469,0,Random Forest
+470,0,Random Forest
+471,0,Random Forest
+472,0,Random Forest
+473,0,Random Forest
+474,1,Random Forest
+475,0,Random Forest
+476,0,Random Forest
+477,0,Random Forest
+478,0,Random Forest
+479,0,Random Forest
+480,0,Random Forest
+481,0,Random Forest
+482,1,Random Forest
+483,0,Random Forest
+484,0,Random Forest
+485,0,Random Forest
+486,1,Random Forest
+487,0,Random Forest
+488,0,Random Forest
+489,0,Random Forest
+490,0,Random Forest
+491,0,Random Forest
+492,0,Random Forest
+493,0,Random Forest
+494,0,Random Forest
+495,0,Random Forest
+496,0,Random Forest
+497,0,Random Forest
+498,0,Random Forest
+499,0,Random Forest
+500,0,Random Forest
+502,0,Random Forest
+503,1,Random Forest
+504,0,Random Forest
+505,0,Random Forest
+506,0,Random Forest
+507,0,Random Forest
+508,0,Random Forest
+509,0,Random Forest
+510,0,Random Forest
+511,0,Random Forest
+512,0,Random Forest
+513,0,Random Forest
+514,0,Random Forest
+515,0,Random Forest
+516,0,Random Forest
+517,0,Random Forest
+518,0,Random Forest
+519,0,Random Forest
+520,0,Random Forest
+521,0,Random Forest
+522,0,Random Forest
+523,0,Random Forest
+524,0,Random Forest
+525,0,Random Forest
+526,0,Random Forest
+527,0,Random Forest
+528,0,Random Forest
+529,0,Random Forest
+530,0,Random Forest
+531,0,Random Forest
+532,0,Random Forest
+533,0,Random Forest
+534,0,Random Forest
+535,0,Random Forest
+536,0,Random Forest
+537,0,Random Forest
+538,0,Random Forest
+539,0,Random Forest
+540,0,Random Forest
+541,0,Random Forest
+542,0,Random Forest
+543,1,Random Forest
+544,1,Random Forest
+545,0,Random Forest
+546,0,Random Forest
+547,0,Random Forest
+548,1,Random Forest
+549,0,Random Forest
+550,0,Random Forest
+551,0,Random Forest
+556,0,Random Forest
+558,0,Random Forest
+559,0,Random Forest
+560,0,Random Forest
+561,0,Random Forest
+562,0,Random Forest
+563,0,Random Forest
+564,0,Random Forest
+566,0,Random Forest
+568,0,Random Forest
+569,0,Random Forest
+570,1,Random Forest
+571,0,Random Forest
+573,0,Random Forest
+576,0,Random Forest
+577,0,Random Forest
+578,0,Random Forest
+579,0,Random Forest
+580,0,Random Forest
+581,0,Random Forest
+582,0,Random Forest
+583,0,Random Forest
+584,0,Random Forest
+585,0,Random Forest
+586,0,Random Forest
+587,0,Random Forest
+588,0,Random Forest
+589,0,Random Forest
+590,0,Random Forest
+593,0,Random Forest
+594,0,Random Forest
+595,0,Random Forest
+596,0,Random Forest
+597,1,Random Forest
+599,0,Random Forest
+600,0,Random Forest
+601,0,Random Forest
+602,0,Random Forest
+603,0,Random Forest
+605,0,Random Forest
+607,0,Random Forest
+608,0,Random Forest
+609,1,Random Forest
+611,0,Random Forest
+612,0,Random Forest
+614,0,Random Forest
+615,0,Random Forest
+616,0,Random Forest
+618,0,Random Forest
+620,0,Random Forest
+622,0,Random Forest
+624,1,Random Forest
+626,0,Random Forest
+628,0,Random Forest
+630,0,Random Forest
+632,0,Random Forest
+633,0,Random Forest
+634,0,Random Forest
+635,0,Random Forest
+636,0,Random Forest
+637,0,Random Forest
+639,0,Random Forest
+640,0,Random Forest
+641,0,Random Forest
+642,0,Random Forest
+643,0,Random Forest
+645,0,Random Forest
+646,0,Random Forest
+648,0,Random Forest
+651,0,Random Forest
+652,0,Random Forest
+653,0,Random Forest
+655,0,Random Forest
+656,0,Random Forest
+657,0,Random Forest
+659,0,Random Forest
+660,0,Random Forest
+662,0,Random Forest
+663,0,Random Forest
+664,0,Random Forest
+665,0,Random Forest
+666,0,Random Forest
+667,0,Random Forest
+669,0,Random Forest
+670,0,Random Forest
+671,0,Random Forest
+672,0,Random Forest

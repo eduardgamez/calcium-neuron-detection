@@ -43,13 +43,13 @@ def particiones(regiones):
             yield train, val
 
 
-def entrenar_cnn(parches, y, epocas=12):
+def entrenar_cnn(parches, y, filtros=8, epocas=12, semilla=42):
     """Red pequeña para una muestra de solo unos cientos de candidatas."""
-    torch.manual_seed(42)
+    torch.manual_seed(semilla)
     red = nn.Sequential(
-        nn.Conv2d(3, 8, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
-        nn.Conv2d(8, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
-        nn.Flatten(), nn.Linear(16 * 8 * 8, 32), nn.ReLU(), nn.Linear(32, 1)
+        nn.Conv2d(3, filtros, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+        nn.Conv2d(filtros, 2 * filtros, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
+        nn.Flatten(), nn.Linear(2 * filtros * 8 * 8, 32), nn.ReLU(), nn.Linear(32, 1)
     )
     x = torch.from_numpy(parches)
     t = torch.as_tensor(y, dtype=torch.float32)
@@ -70,33 +70,27 @@ def entrenar_cnn(parches, y, epocas=12):
     return red.eval()
 
 
-def entrenar(X, parches, y):
-    """Ajusta los tres clasificadores solo con las filas recibidas."""
-    if len(np.unique(y)) != 2:
-        raise ValueError("Se necesitan ejemplos de las dos clases.")
-    svm = make_pipeline(StandardScaler(), SVC(kernel="rbf", class_weight="balanced"))
-    bosque = RandomForestClassifier(n_estimators=200, min_samples_leaf=2,
-                                    class_weight="balanced", random_state=42)
-    return {"SVM": svm.fit(X, y), "Random Forest": bosque.fit(X, y),
-            "CNN": entrenar_cnn(parches, y)}
+def entrenar(nombre, X, parches, y, semilla=42, **opciones):
+    """Ajusta un clasificador ("SVM", "Random Forest" o "CNN") solo con las filas recibidas."""
+    if nombre == "CNN":
+        return entrenar_cnn(parches, y, semilla=semilla, **opciones)
+    if nombre == "SVM":
+        return make_pipeline(StandardScaler(), SVC(class_weight="balanced", **opciones)).fit(X, y)
+    return RandomForestClassifier(n_estimators=200, class_weight="balanced", random_state=semilla, **opciones).fit(X, y)
 
 
-def predecir(modelos, X, parches):
-    """Un booleano por candidata y modelo. Un logit >= 0 equivale a probabilidad >= 0,5."""
-    with torch.no_grad():
-        salida = modelos["CNN"](torch.from_numpy(parches)).flatten().numpy()
-    return {"SVM": modelos["SVM"].predict(X).astype(bool),
-            "Random Forest": modelos["Random Forest"].predict(X).astype(bool),
-            "CNN": salida >= 0}
+def predecir(modelo, X, parches):
+    """Un booleano por candidata. En la CNN, un logit >= 0 equivale a probabilidad >= 0,5."""
+    if isinstance(modelo, nn.Module):
+        with torch.no_grad():
+            return modelo(torch.from_numpy(parches)).flatten().numpy() >= 0
+    return modelo.predict(X).astype(bool)
 
 
-def validar(regiones, X, parches, y):
+def validar(nombre, regiones, X, parches, y, **opciones):
     """Cada candidata se predice una vez, cuando su cuadrante queda fuera del ajuste."""
-    predicciones = {}
+    pred = np.zeros(len(y), dtype=bool)
     for train, val in particiones(regiones):
-        modelos = entrenar(X[train], parches[train], y[train])
-        for nombre, pred in predecir(modelos, X[val], parches[val]).items():
-            if nombre not in predicciones:
-                predicciones[nombre] = np.zeros(len(y), dtype=bool)
-            predicciones[nombre][val] = pred
-    return predicciones
+        modelo = entrenar(nombre, X[train], parches[train], y[train], **opciones)
+        pred[val] = predecir(modelo, X[val], parches[val])
+    return pred
