@@ -6,10 +6,10 @@ In these videos, neurons flash when they fire. The goal is to find where each ne
 
 ## How it works
 
-1. **Summarize** the video in a single image, where pixels that flash together stand out.
-2. **Rescale** that image to a common scale (1.15 pixels per micrometer), so neurons have the same size in every video.
-3. **Clean** it by removing noise and uneven background.
-4. **Segment** it into candidate regions, one per possible neuron.
+1. **Summarize** the video in two images: the mean brightness of each pixel, and its correlation with its neighbors, where pixels that flash together stand out.
+2. **Rescale** both images to a common scale (1.15 pixels per micrometer), so neurons have the same size in every video.
+3. **Clean** them by removing noise and uneven background.
+4. **Segment** them into candidate regions, one per possible neuron.
 5. **Classify** each candidate as neuron or not, based on its shape and brightness.
 6. **Extract** the activity curve (ΔF/F) of each neuron and detect when it fires.
 
@@ -17,7 +17,7 @@ For step 5 we compare an SVM and a Random Forest, trained on seven descriptors, 
 
 ## Results
 
-F1 score of the whole system. A detection is correct if its center is less than 5 pixels away from an annotated neuron, matched one-to-one.
+F1 score of the whole system. A detection is correct if its center is less than 5 pixels (of the original video) away from an annotated neuron, matched one-to-one.
 
 | Dataset | No classifier | SVM | Random Forest | CNN |
 |---|---:|---:|---:|---:|
@@ -39,7 +39,7 @@ Four annotated videos from [Neurofinder](https://github.com/codeneuro/neurofinde
 | [04.00](https://s3.amazonaws.com/neuro.datasets/challenges/neurofinder/neurofinder.04.00.zip) | Harvey | First generalization test, on another lab's recording |
 | [01.00](https://s3.amazonaws.com/neuro.datasets/challenges/neurofinder/neurofinder.01.00.zip) | Häusser | Second generalization test, evaluated only once |
 
-Only the annotations of 02.00 are used for tuning. We added the common scale after a first test on 04.00 gave poor results, so 01.00 is the clean generalization test.
+Only the annotations of 02.00 are used for tuning. We added the common scale after a first test on 02.01 and 04.00, with poor results on 04.00, so 01.00 is the clean generalization test.
 
 ## Getting started
 
@@ -61,7 +61,15 @@ py -3.13 -m venv .venv
 pip install -r requirements.txt
 ```
 
-Download the four datasets with the links above (5.5 GB) and unzip them into `data/`, so that you get `data/neurofinder.02.00/images/` and so on. The first time a video is loaded, it is saved as `video.npy` in its folder, so later loads are fast. Allow about 22 GB for the unzipped images and these copies.
+Download the four videos (5.5 GB) into `data/`:
+
+```bash
+python descargar_datos.py
+```
+
+It skips the videos that are already there. You can also download them by hand with the links above and unzip them into `data/`, so that you get `data/neurofinder.02.00/images/` and so on.
+
+The first time a video is loaded, it is saved as `video.npy` in its folder, so later loads are fast. Allow about 22 GB for the unzipped images and these copies.
 
 Then run the notebooks in order, with the `.venv` environment as the kernel (they are in Spanish):
 

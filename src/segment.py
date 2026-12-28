@@ -31,7 +31,7 @@ def unir_picos(picos, otros, d=4):
     return np.vstack([picos, otros[lejos]])
 
 def split_candidates(img, mask, picos, radio_max=8, radio_min=3, area_min=13):
-    """Divide la máscara en una región por pico con watershed. Cada pico tiene al menos un disco de radio_min y no crece más allá de radio_max."""
+    """Divide la máscara en una región por pico con watershed. Cada pico dispone de un disco de radio_min aunque quede fuera de la máscara, salvo los píxeles que le quite un pico vecino, y no crece más allá de radio_max."""
     marcadores = np.zeros(mask.shape, dtype=np.int32)
     marcadores[picos[:, 0], picos[:, 1]] = np.arange(1, len(picos) + 1)
     distancia = ndimage.distance_transform_edt(marcadores == 0)
