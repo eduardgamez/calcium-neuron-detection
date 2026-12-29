@@ -8,6 +8,19 @@ Final project for the Image Analysis course at UPM, by Eduard Gámez and Javier 
 
 ## How it works
 
+```mermaid
+flowchart TD
+    A["Calcium video"] --> B["Summary images<br/><small>mean, correlation</small>"]
+    B --> C["Preprocessing<br/><small>denoising, background removal</small>"]
+    C --> D["Segmentation<br/><small>watershed</small>"]
+    D --> E["SVM / Random Forest<br/><small>7 descriptors</small>"]
+    D --> F["CNN<br/><small>32 × 32 crops</small>"]
+    E --> G["Detected neurons"]
+    F --> G
+    G --> H["Activity curves<br/><small>ΔF/F</small>"]
+    G --> I["Evaluation<br/><small>F1 score</small>"]
+```
+
 1. **Summarize** the video in two images: the mean brightness, and the **local correlation** of each pixel with its 8 neighbors. Pixels of the same neuron light up together, while noise does not.
 2. **Rescale** both images to a common scale (1.15 pixels per micrometer), so the same sizes in pixels work for every video.
 3. **Clean** them with a Gaussian filter, which removes grain, and a **top-hat** transform, which subtracts the uneven background.
