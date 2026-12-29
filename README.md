@@ -6,27 +6,25 @@ In these videos, neurons flash when they fire. The goal is to find where each ne
 
 ## How it works
 
-1. **Summarize** the video in two images: the mean brightness of each pixel, and its correlation with its neighbors, where pixels that flash together stand out.
-2. **Rescale** both images to a common scale (1.15 pixels per micrometer), so neurons have the same size in every video.
-3. **Clean** them by removing noise and uneven background.
-4. **Segment** them into candidate regions, one per possible neuron.
-5. **Classify** each candidate as neuron or not, based on its shape and brightness.
-6. **Extract** the activity curve (ΔF/F) of each neuron and detect when it fires.
-
-For step 5 we compare an SVM and a Random Forest, trained on seven descriptors, with a small CNN trained on 32 × 32 crops.
+1. **Summarize** the video in two images: the mean brightness, and the **local correlation** of each pixel with its 8 neighbors. Pixels of the same neuron light up together, while noise does not.
+2. **Rescale** both images to a common scale (1.15 pixels per micrometer), so the same sizes in pixels work for every video.
+3. **Clean** them with a Gaussian filter, which removes grain, and a **top-hat** transform, which subtracts the uneven background.
+4. **Segment** them into candidates. A robust threshold (median + k·MAD) gives a mask, a **Laplacian of Gaussian** finds the center of each blob, and a **watershed** grows a region from each center, separating neurons that touch.
+5. **Classify** each candidate as neuron or not. We compare an **SVM** and a **Random Forest**, trained on seven shape and intensity descriptors, with a small **CNN** trained on 32 × 32 crops.
+6. **Extract** the activity curve (ΔF/F) of each neuron: subtract the light of the surrounding tissue, estimate the resting level with a moving minimum and maximum, and detect activations as peaks that stand out from the noise.
 
 ## Results
 
 F1 score of the whole system. A detection is correct if its center is less than 5 pixels (of the original video) away from an annotated neuron, matched one-to-one.
 
-| Dataset | No classifier | SVM | Random Forest | CNN |
+| Dataset | No classifier | SVM | Random Forest (chosen) | CNN |
 |---|---:|---:|---:|---:|
-| 02.00 (validation) | 0.443 | 0.697 | **0.708** | 0.703 |
-| 02.01 | 0.328 | 0.571 | **0.570** | 0.554 |
-| 04.00 | 0.230 | 0.296 | **0.289** | 0.268 |
-| 01.00 | 0.333 | 0.427 | **0.445** | 0.478 |
+| 02.00 (validation) | 0.443 | 0.697 | 0.708 | 0.703 |
+| 02.01 | 0.328 | 0.571 | 0.570 | 0.554 |
+| 04.00 | 0.230 | 0.296 | 0.289 | 0.268 |
+| 01.00 | 0.333 | 0.427 | 0.445 | 0.478 |
 
-In bold, the model we use: the Random Forest, chosen on 02.00 by cross-validation over four zones of the image. The three models are practically tied there. Filtering the candidates improves the F1 score on every video, but the system only partly generalizes: the Random Forest scores 0.570 on another recording from the same lab, and 0.445 and 0.289 on recordings from two other labs.
+We use the Random Forest, chosen on 02.00 by cross-validation over four zones of the image. The three models are practically tied there, and none of them wins on every test video: the SVM is the best on 02.01 and 04.00 by a very small margin, and the CNN on 01.00. Filtering the candidates improves the F1 score on every video, but the system only partly generalizes: the Random Forest scores 0.570 on another recording from the same lab, and 0.445 and 0.289 on recordings from two other labs.
 
 ## Data
 
