@@ -2,7 +2,9 @@
 
 Finds neurons in two-photon calcium imaging videos, using classical computer vision and machine learning.
 
-In these videos, neurons flash when they fire. The goal is to find where each neuron is.
+In these videos, neurons flash when they fire. The goal is to find each neuron and extract its activity over time.
+
+Final project for the Image Analysis course at UPM, by Eduard Gámez and Javier Riscos. [Full report (Spanish)](docs/memoria_detecci%C3%B3n_neuronas.pdf).
 
 ## How it works
 
@@ -12,6 +14,10 @@ In these videos, neurons flash when they fire. The goal is to find where each ne
 4. **Segment** them into candidates. A robust threshold (median + k·MAD) gives a mask, a **Laplacian of Gaussian** finds the center of each blob, and a **watershed** grows a region from each center, separating neurons that touch.
 5. **Classify** each candidate as neuron or not. We compare an **SVM** and a **Random Forest**, trained on seven shape and intensity descriptors, with a small **CNN** trained on 32 × 32 crops.
 6. **Extract** the activity curve (ΔF/F) of each neuron: subtract the light of the surrounding tissue, estimate the resting level with a moving minimum and maximum, and detect activations as peaks that stand out from the noise.
+
+![Mean brightness, local correlation, mask and candidates](docs/pipeline.png)
+
+*The same area of 02.00 at each step. In the mask, annotated neurons are outlined in red. In the last image, green candidates are accepted by the classifier and gray ones are rejected.*
 
 ## Results
 
@@ -25,6 +31,14 @@ F1 score of the whole system. A detection is correct if its center is less than 
 | 01.00 | 0.333 | 0.427 | 0.445 | 0.478 |
 
 We use the Random Forest, chosen on 02.00 by cross-validation over four zones of the image. The three models are practically tied there, and none of them wins on every test video: the SVM is the best on 02.01 and 04.00 by a very small margin, and the CNN on 01.00. Filtering the candidates improves the F1 score on every video, but the system only partly generalizes: the Random Forest scores 0.570 on another recording from the same lab, and 0.445 and 0.289 on recordings from two other labs.
+
+For reference, published methods (CNMF, Suite2p, HNCcorr) score 0.52–0.75 on the test videos of series 02, 0.39–0.56 on 01 and 0.38–0.68 on 04 ([Spaen et al., Table 4](https://arxiv.org/abs/1703.01999)). These are different videos, so the comparison is only indicative.
+
+## Neurons that respond to the stimulus
+
+![Mean activity of each neuron over the 28.4 s cycle](docs/stimulus_response.png)
+
+In 01.00 the mouse was watching moving gratings while its visual cortex was recorded. Each neuron responds mostly to one of every four activity bands: 71% of the active neurons peak at the same moment of the 28.4 s cycle in both halves of the video, against about 25% by chance. Neurons are sorted using the first half, and the figure shows the second. This fits neurons that prefer one of four gratings, although the dataset does not include the stimulus times to confirm it.
 
 ## Data
 
